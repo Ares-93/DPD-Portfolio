@@ -399,3 +399,21 @@ main a,
 body > header a {
   color: #ff6b68;
 }
+
+/* Selected work: equal-height image panels without cropping artwork. */
+#selected-work .sw-card-media {
+  background: var(--c-dark);
+}
+
+#selected-work .sw-card-media img {
+  box-sizing: border-box;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+#selected-work .sw-card-media img[src$="/nav-logo-aec41b7c0fc14a477ca5.png"],
+#selected-work .sw-card-media img[src$="/logo-1.png"] {
+  padding: clamp(14px, 2.4vw, 28px);
+}

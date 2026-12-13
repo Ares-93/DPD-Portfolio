@@ -417,3 +417,9 @@ body > header a {
 #selected-work .sw-card-media img[src$="/logo-1.png"] {
   padding: clamp(14px, 2.4vw, 28px);
 }
+.dpd-skills-ready .dpd-skill-toggle {
+  display: none;
+}
+.dpd-skills-ready .portfolio-skills-scroll:focus-within .dpd-skill-track {
+  animation-play-state: paused;
+}

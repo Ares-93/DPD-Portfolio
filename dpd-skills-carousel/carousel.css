@@ -1,0 +1,19 @@
+/* DPD skills strip: motion is optional, and the original list is the fallback. */
+.portfolio-skills.dpd-skills-ready { position:relative; }
+.dpd-skills-ready .dpd-skill-toggle { display:none; margin:0 0 .75rem; padding:.55rem .85rem; border:1px solid #888; border-radius:8px; background:var(--c-surface,#0d0d0f); color:#eee; font:inherit; cursor:pointer; }
+.dpd-skills-ready .dpd-skill-toggle:focus-visible { outline:2px solid #eee; outline-offset:3px; }
+.dpd-skills-ready .portfolio-skills-scroll { container-type:inline-size; }
+.dpd-skills-ready .dpd-skill-track { display:flex; width:max-content; }
+.dpd-skills-ready .portfolio-skills-list { gap:.75rem; padding-right:.75rem; }
+.dpd-skills-ready .portfolio-skills-list li { min-width:6rem; display:grid; align-content:center; justify-items:center; gap:.45rem; text-align:center; font-size:.85rem; color:#eee; }
+.dpd-skill-icon { width:34px; height:34px; padding:3px; box-sizing:border-box; border-radius:6px; background:#f1eff3; object-fit:contain; }
+.dpd-skills-ready .dpd-skill-copy { display:none; }
+@keyframes dpd-skill-slide { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+ .dpd-skills-ready .dpd-skill-toggle { display:inline-block; }
+ .dpd-skills-ready:not(.dpd-skills-paused) .portfolio-skills-scroll { overflow:hidden; }
+ .dpd-skills-ready:not(.dpd-skills-paused) .dpd-skill-track { animation:dpd-skill-slide 40s linear infinite; }
+ .dpd-skills-ready:not(.dpd-skills-paused) .portfolio-skills-list { min-width:100cqw; box-sizing:border-box; justify-content:space-between; }
+ .dpd-skills-ready:not(.dpd-skills-paused) .dpd-skill-copy { display:flex; }
+ .dpd-skills-ready .portfolio-skills-scroll:hover .dpd-skill-track { animation-play-state:paused; }
+}

@@ -1,0 +1,25 @@
+.about-page { background:#080809; }
+.about-page .sw-nav a.is-active { color:#f28e92; }
+.about-page a:focus-visible { outline:2px solid #f49798; outline-offset:4px; }
+.about-skip { position:absolute; z-index:200; padding:.75rem 1rem; background:#f2eff1; color:#151214; transform:translateY(-150%); }
+.about-skip:focus { transform:translateY(0); }
+.about-hero { padding:clamp(3rem,8vw,7rem) 0; background:radial-gradient(ellipse at 84% 32%,#260d13,transparent 56%); border-bottom:1px solid #38282d; }
+.about-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:clamp(2rem,7vw,6rem); align-items:center; }
+.about-hero h1, .about-work h2 { color:#f2eff1; line-height:1.08; letter-spacing:-.045em; text-wrap:balance; }
+.about-hero h1 { font-size:clamp(2.5rem,7vw,5.4rem); max-width:15ch; }
+.about-work h2 { font-size:clamp(1.8rem,4vw,3rem); }
+.about-page .about-lead { font-size:clamp(1.16rem,2.5vw,1.5rem); color:#e7e1e5; line-height:1.45; margin:1.1rem 0 .75rem; }
+.about-hero p:not(.about-kicker), .about-work p:not(.about-kicker) { max-width:63ch; }
+.about-kicker { margin:0 0 .75rem; color:#ee8e92; font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; }
+.about-actions,.about-links { display:flex; flex-wrap:wrap; gap:.85rem 1.25rem; margin-top:1.5rem; align-items:center; }
+.about-panel { padding:clamp(1.25rem,3vw,2.1rem); border:1px solid #513137; border-radius:14px; background:linear-gradient(150deg,#191216,#101013); border-top:2px solid #b44b53; }
+.about-panel dl { margin:0; }
+.about-panel dl div { padding:.75rem 0; border-top:1px solid #38282d; }
+.about-panel dt { color:#bcb1b9; font-size:.82rem; }
+.about-panel dd { color:#efe9ec; margin:.2rem 0 0; font-weight:650; }
+.about-work { padding-block:clamp(2.3rem,5vw,4rem); }
+.about-work + .about-work { border-top:1px solid #38282d; }
+.about-work h2 + p { margin-top:.85rem; }
+.about-link { display:inline-block; color:#f2a2a4; text-decoration:underline; text-underline-offset:.22em; }
+.about-work > .about-link { margin-top:.85rem; }
+@media (max-width:767px) { .about-layout { grid-template-columns:minmax(0,1fr); } }

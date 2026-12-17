@@ -142,3 +142,53 @@
 .portfolio-card-preview:hover .portfolio-preview-badge,
 .portfolio-card-preview:focus-visible .portfolio-preview-badge { background:#70242d; border-color:#e5989e; }
 .portfolio-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Portfolio chrome stays red. Project colors belong to the story and its media. */
+.case-page { --project-accent:#f29496; --project-edge:#60343b; --project-glow:#34141a; background:#080809; }
+.case-chad { --project-accent:#f2eded; --project-edge:#565056; --project-glow:#262326; }
+.case-silence { --project-accent:#efbe80; --project-edge:#695031; --project-glow:#3b2716; }
+.case-cerebro { --project-accent:#ace0fa; --project-edge:#3d6071; --project-glow:#182f40; }
+.case-youtube { --project-accent:#ff9195; --project-edge:#74363d; --project-glow:#3a161b; }
+.case-bestiary { --project-accent:#f897a0; --project-edge:#773140; --project-glow:#41151e; }
+.case-page .case-main { padding:clamp(2rem,5vw,4.5rem) 0 clamp(3.5rem,8vw,6rem); }
+.case-page .case-main > .sw-container { max-width:1050px; }
+.case-page .case-intro {
+  position:relative; isolation:isolate; max-width:none;
+  padding:clamp(1.35rem,5.3vw,4rem); border:1px solid var(--project-edge);
+  border-top:3px solid var(--project-accent); border-radius:14px;
+  background:radial-gradient(ellipse at 100% 0,var(--project-glow),transparent 73%),#0f0e10;
+}
+.case-page .case-intro::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; inset:0; border-radius:inherit;
+  background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+  background-size:24px 24px; mask-image:linear-gradient(110deg,transparent 52%,#000 96%);
+}
+.case-page .case-intro h1 { max-width:17ch; }
+.case-page .case-intro .sw-lead { margin:.85rem 0 0; max-width:54ch; }
+.case-page .case-intro .portfolio-kicker { display:flex; align-items:center; gap:.6rem; margin:0 0 .8rem; color:var(--project-accent); font-size:.8rem; font-weight:750; text-transform:uppercase; letter-spacing:.09em; }
+.case-page .case-intro .portfolio-kicker::before { content:""; flex:0 0 1.3rem; height:2px; background:currentColor; }
+.case-page .case-meta { color:var(--project-accent); margin-top:.8rem; }
+.case-page .case-figure, .case-page .case-shots { max-width:none; margin:clamp(1.35rem,4vw,2.5rem) 0; }
+.case-page .case-figure img,.case-page .case-shots img { border-color:var(--project-edge); }
+.case-page .case-figure img { max-height:36rem; object-fit:contain; background:#0e0d0e; }
+.case-chad .case-figure img { background:#f4f1f1; }
+.case-page .case-shots { max-width:680px; }
+.case-page .case-block { max-width:780px; border-color:var(--project-edge); }
+.case-page .case-main a:focus-visible,.case-page header a:focus-visible,.case-page .sw-burger:focus-visible,.case-footer a:focus-visible { outline:2px solid #f49798; outline-offset:4px; }
+.case-page .case-back:hover,.case-footer a:hover { text-decoration:underline; }
+.case-footer { background:#0b0a0c; border-top:1px solid #56272e; padding:1.5rem 0; }
+.case-footer > div,.case-footer nav { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.4rem; }
+.case-footer > div { justify-content:space-between; }
+.case-footer .sw-logo { font-weight:800; }
+.case-footer nav a { color:#f2a2a4; }
+
+/* A small color cue on each card carries across to the project, without recoloring the grid. */
+.portfolio-project-grid .sw-card { --card-cue:#f29496; }
+.portfolio-project-grid .sw-card:has(a[href="chad-case-study.html"]) { --card-cue:#f2eded; }
+.portfolio-project-grid .sw-card:has(a[href="sound-of-silence-case-study.html"]) { --card-cue:#efbe80; }
+.portfolio-project-grid .sw-card:has(a[href*="my-site3/blank-2"]) { --card-cue:#f0c45a; }
+.portfolio-project-grid .sw-card:has(a[href="cerebro.html"]) { --card-cue:#ace0fa; }
+.portfolio-project-grid .sw-card:has(a[href="youtube-case-study.html"]) { --card-cue:#ff9195; }
+.portfolio-project-grid .sw-card:has(a[href="devil-may-cry-case-study.html"]) { --card-cue:#f897a0; }
+.portfolio-project-grid .sw-tag { color:var(--card-cue); }
+.portfolio-project-grid .sw-tag::before { content:""; display:inline-block; width:.38rem; height:.38rem; margin-right:.45rem; vertical-align:.12em; border-radius:100%; background:currentColor; }

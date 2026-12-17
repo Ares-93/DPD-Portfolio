@@ -130,3 +130,15 @@
 .case-shots img { display:block; width:100%; border:1px solid #35262c; border-radius:12px; }
 .case-shots figcaption { color:#d7d0d3; font-size:.83rem; margin-top:.6rem; }
 .case-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:1.5rem; }
+
+/* Card covers open the work; Learn more opens the project write-up. */
+.portfolio-card-preview { display:block; position:relative; }
+.portfolio-card-preview:focus-visible { outline:3px solid #ffbfc1; outline-offset:-4px; }
+.portfolio-preview-badge {
+  position:absolute; right:10px; bottom:10px; max-width:calc(100% - 20px); padding:.28rem .65rem;
+  border:1px solid #9c575f; border-radius:999px; background:#100a0dec; color:#fff2f2;
+  font-size:.73rem; font-weight:650; line-height:1.4;
+}
+.portfolio-card-preview:hover .portfolio-preview-badge,
+.portfolio-card-preview:focus-visible .portfolio-preview-badge { background:#70242d; border-color:#e5989e; }
+.portfolio-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

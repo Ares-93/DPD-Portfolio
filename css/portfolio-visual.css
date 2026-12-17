@@ -54,10 +54,6 @@
   .portfolio-signal { width:100%; max-width:32rem; }
   .signal-art { max-height: 184px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .signal-trace { stroke-dasharray:410; animation:portfolio-trace .9s ease-out both; }
-  @keyframes portfolio-trace { from { stroke-dashoffset:410; } to { stroke-dashoffset:0; } }
-}
 @media (prefers-reduced-motion: reduce) {
   .portfolio-project-grid .sw-card,.portfolio-project-grid .sw-card-media img { transition:none; }
   .portfolio-project-grid .sw-card:hover,.portfolio-project-grid .sw-card:hover .sw-card-media img { transform:none; }
@@ -69,7 +65,7 @@
   pointer-events: none; background-repeat: no-repeat;
 }
 .portfolio-hero::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20120%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b04a52%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2024h76l22%2022h87l11%2011h40M0%2037h67l22%2022h63M0%2067h48l18%2018h23%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%2257%22%20r%3D%222.6%22%20fill%3D%22%23d97b7b%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2259%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M13%20101h18m-9-9v18%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20418%20210%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b9555b%22%20stroke-width%3D%221.15%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2050h62l32-32h115l31%2031h177M89%2073h95l19-19h37l29%2029h148M176%2096h58l29%2029h154M325%2083l28%2028v69l20%2020h44M343%20125l-18%2018v31%22%2F%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2250%22%20r%3D%222.7%22%20fill%3D%22%23e08888%22%2F%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%2273%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%2296%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22325%22%20cy%3D%22174%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20120%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b04a52%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2037h67l22%2022h63M0%2067h48l18%2018h23%22%2F%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%2259%22%20r%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M13%20101h18m-9-9v18%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20418%20210%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%23b9555b%22%20stroke-width%3D%221.15%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%2050h62l32-32h115l31%2031h177M89%2073h95l19-19h37l29%2029h148M176%2096h58l29%2029h154M325%2083l28%2028v69l20%2020h44M343%20125l-18%2018v31%22%2F%3E%3Ccircle%20cx%3D%221.5%22%20cy%3D%2250%22%20r%3D%222.7%22%20fill%3D%22%23e08888%22%2F%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%2273%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%2296%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22325%22%20cy%3D%22174%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   background-position: left top 30px, right bottom 8px;
   background-size: min(24vw,260px) auto, min(43vw,418px) auto;
   opacity: .63;
@@ -86,4 +82,24 @@
     background-size: 118px auto, 170px auto; opacity: .52;
   }
   .portfolio-work::before { background-size: 132px auto; opacity: .46; }
+}
+
+/* Reveal just the outer trace once; it stays visible afterward. */
+.portfolio-hero::after {
+  content: ""; position: absolute; z-index: 0; top: 30px; left: 0;
+  width: min(24vw,260px); aspect-ratio: 260 / 120;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20120%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%2024h76l22%2022h87l11%2011h40%22%20stroke%3D%22%23b04a52%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%2257%22%20r%3D%222.6%22%20fill%3D%22%23d97b7b%22%2F%3E%3C%2Fsvg%3E") no-repeat left top / 100% 100%;
+  opacity: .72; pointer-events: none;
+}
+@media (max-width:767px) {
+  .portfolio-hero::after { top: 12px; width: 118px; opacity: .6; }
+}
+@supports (clip-path: inset(0)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-hero::after { animation: portfolio-edge-draw .85s ease-out 1 both; }
+    @keyframes portfolio-edge-draw {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+  }
 }

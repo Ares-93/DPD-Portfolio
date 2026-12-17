@@ -269,3 +269,64 @@
 }
 .terminal-site .portfolio-skills{background:linear-gradient(145deg,#260f0d,#0c0808);border-color:var(--console-border)}
 .terminal-site .sw-btn,.terminal-dmc .cta{border-radius:4px}
+
+/* Fractured red geometry, with the supplied art as the hero background. */
+.terminal-site,.terminal-dmc{
+ --terminal-signal:#ff493d;--terminal-edge:#752019;
+ --console-black:#070809;--console-pane:#100708;--console-border:#67211c;
+ --console-signal:#ff493d;--terminal-red:#b90d09;--project-accent:#ff493d;--project-edge:#652019;
+ --terminal-corner:url("../assets/terminal-mesh.svg");
+ --terminal-trace:var(--terminal-corner);
+ background-color:#050709;
+ background-image:radial-gradient(ellipse at 100% 9%,#200708 0%,transparent 54%),
+   radial-gradient(ellipse at 0% 72%,#190708 0%,transparent 60%),
+   repeating-linear-gradient(90deg,#c5232111 0 1px,transparent 1px 48px);
+}
+.terminal-site .portfolio-hero,.terminal-site .about-hero,.terminal-dmc .hero,
+.terminal-site.case-chad .case-intro,.terminal-site .case-intro{
+ background:
+    linear-gradient(90deg,#050709 0%,#050709 25%,#050709b8 49%,#05070925 100%),
+    linear-gradient(0deg,#050709 0%,transparent 24%),
+    url("../assets/terminal-wireframe-reference.png") right center / auto 100% no-repeat,
+    #050709;
+}
+.terminal-site .portfolio-hero::before,.terminal-site .portfolio-hero::after,
+.terminal-site .about-hero::after,.terminal-site .case-intro::after,.terminal-dmc .hero::after{display:none}
+.terminal-site .portfolio-signal{
+ background:linear-gradient(143deg,#160809ed,#06080af5 66%);
+ border-color:var(--console-border);
+}
+.terminal-site .signal-art{object-fit:contain;max-width:100%;height:auto}
+.terminal-site .portfolio-work,.terminal-site .case-main{
+ background-color:#080709;
+ background-image:radial-gradient(ellipse at 8% 42%,#240709,transparent 60%),radial-gradient(ellipse at 98% 86%,#200609,transparent 58%);
+}
+.terminal-site .portfolio-work::before{background-repeat:repeat-y;background-size:184px auto;opacity:.4}
+.terminal-site .portfolio-project-grid .sw-card,.terminal-site .case-block,.terminal-site .about-work,
+.terminal-site .about-panel,.terminal-dmc .archive,.terminal-dmc .clips,.terminal-dmc .timeline,
+.terminal-dmc .record,.terminal-dmc .game,.terminal-dmc .clip,
+.terminal-site .portfolio-skills {
+ background:linear-gradient(150deg,#1a080a, #080809 74%);border-color:var(--console-border);
+}
+.terminal-site .net-command,.terminal-site .net-jump a,.terminal-dmc .archive-search:not([hidden]){
+ background:linear-gradient(100deg,#1c0809,#080809);border-color:var(--console-border);
+}
+.terminal-site .project-actions,.terminal-site .portfolio-project-grid .portfolio-preview-badge{background:#120809}
+.terminal-site .project-case-button{background:#2e090a;border-color:#a62b22}
+.terminal-site .project-case-button:hover{background:#480e0d;border-color:#fe5344}
+.terminal-site .sw-header,.terminal-dmc .top,.terminal-site .sw-footer,.terminal-site .case-footer,.terminal-dmc .foot{background:#080809}
+.terminal-site .net-strip,.terminal-dmc .net-strip,.terminal-site .net-end,.terminal-dmc .net-end,.net-junction {
+ background:linear-gradient(90deg,#1d080a,#080809 78%);border-color:var(--console-border);
+}
+.net-junction::after{height:130px;width:min(90%,400px);top:-62px;opacity:.78}
+@media(max-width:650px) {
+ .terminal-site .portfolio-hero,.terminal-site .about-hero,.terminal-dmc .hero,
+ .terminal-site.case-chad .case-intro,.terminal-site .case-intro{
+  background:
+    linear-gradient(90deg,#050709 0%,#050709b8 55%,#0507094d 100%),
+    linear-gradient(0deg,#050709 0%,#05070980 60%,transparent 100%),
+    url("../assets/terminal-wireframe-reference.png") right bottom / auto 55% no-repeat,
+    #050709;
+ }
+ .terminal-site .portfolio-work::before{background-size:120px auto;opacity:.23}
+}

@@ -21,7 +21,7 @@
   function circuit(kind) {
     const frame = svg('svg', {class: 'terminal-circuit ' + kind, viewBox: '0 0 500 600', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: kind === 'circuit-hero' ? 'xMaxYMin slice' : 'none'});
     routes.forEach((d, i) => {
-      if (kind !== 'circuit-hero' && i % 2 === 1) return;
+      if (kind !== 'circuit-hero' && i !== 0 && i !== 8) return;
       const backbone = svg('path', {d, class: 'circuit-line'});
       const signal = svg('path', {d, class: 'circuit-signal', pathLength: '100'});
       signal.style.setProperty('--signal-time', (5.2 + (i % 5) * 1.13) + 's');

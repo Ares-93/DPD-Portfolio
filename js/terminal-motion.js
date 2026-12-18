@@ -47,7 +47,7 @@
   function sync() {
     body.classList.toggle('circuit-paused', paused || motion.matches);
     btn.hidden = motion.matches;
-    btn.textContent = paused ? 'Resume wireframes' : 'Pause wireframes';
+    btn.textContent = paused ? 'Resume Wireframes' : 'Pause Wireframes';
   }
   btn.addEventListener('click', () => {
     paused = !paused;

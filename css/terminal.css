@@ -459,3 +459,87 @@
 
 /* The live SVG circuits are the only decorative wireframes. */
 .terminal-site .portfolio-work::before { display:none }
+
+/* Shared type scale: character stays in the display faces, not cramped copy. */
+.terminal-site,.terminal-dmc {
+ --portfolio-copy:#e9dddd;
+ --portfolio-muted:#c7bfc0;
+ --portfolio-display:clamp(2.3rem,5.3vw,4.25rem);
+ --portfolio-section:clamp(1.55rem,3.2vw,2.35rem);
+}
+.terminal-site .portfolio-hero .sw-h1,.terminal-site .about-hero h1,
+.terminal-site.case-page .case-intro h1,.terminal-dmc .hero h1{
+ font-size:var(--portfolio-display);line-height:1.07;letter-spacing:-.042em;text-wrap:balance;
+}
+.terminal-site .portfolio-hero .sw-h1{max-width:16ch}
+.terminal-site .about-hero h1{max-width:19ch}
+.terminal-site.case-page .case-intro h1{max-width:24ch}
+.terminal-site.case-cerebro .case-intro h1{letter-spacing:-.055em}
+.terminal-site .portfolio-work-heading h2,.terminal-site .portfolio-skills h2,
+.terminal-site .about-work h2,.terminal-site .case-block h2,
+.terminal-dmc .archive > h2,.terminal-dmc .timeline > h2,.terminal-dmc .clips > h2{
+ font-size:var(--portfolio-section);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;
+}
+.terminal-site .case-block h2,.terminal-site .about-work h2{margin-bottom:.68rem}
+.terminal-dmc .dossier h2{font-size:clamp(1.4rem,2.65vw,2rem);line-height:1.18;letter-spacing:-.02em}
+.terminal-site .portfolio-hero .sw-lead,.terminal-site .about-hero .about-lead,
+.terminal-site .case-intro .sw-lead,.terminal-dmc .intro{
+ color:var(--portfolio-copy);font-size:clamp(1rem,1.3vw,1.19rem);line-height:1.58;text-wrap:pretty;
+}
+.terminal-site .portfolio-project-grid .sw-card-title,.terminal-site .console-project-info h3,.terminal-dmc .record h3{
+ font-size:clamp(1.06rem,1.4vw,1.25rem);line-height:1.24;letter-spacing:-.012em;text-wrap:balance;
+}
+.terminal-site .portfolio-project-grid .sw-card-body p,.terminal-site .case-block p:not(.case-section-number),
+.terminal-site .about-work p,.terminal-dmc .record-copy > p:not(.record-tag),.terminal-dmc .game p{
+ color:var(--portfolio-copy);font-size:.98rem;line-height:1.62;text-wrap:pretty;
+}
+.terminal-site .case-figure figcaption,.terminal-site .case-inline-media figcaption,.terminal-site .case-snapshot dd,
+.terminal-site .case-field-notes dd,.terminal-dmc .guide,.terminal-dmc .archive-note{
+ color:var(--portfolio-muted);line-height:1.55;
+}
+.terminal-site .case-figure figcaption,.terminal-site .case-inline-media figcaption{font-size:.79rem}
+.terminal-site .net-strip .net-inner,.terminal-dmc .net-strip .net-inner{row-gap:.48rem}
+.terminal-site .portfolio-kicker,.terminal-site .about-kicker,.terminal-site.case-page .case-intro .portfolio-kicker,
+.terminal-dmc .eyebrow{font-size:.78rem;line-height:1.4;letter-spacing:.095em}
+.terminal-site .case-actions .sw-btn{line-height:1.3}
+@media(max-width:390px){
+ .terminal-site .sw-header .sw-logo-text{font-size:clamp(1rem,5.5vw,1.35rem)}
+ .terminal-site .case-snapshot > div{padding:.58rem .49rem}
+ .terminal-site .case-snapshot dd{font-size:.8rem}
+}
+
+/* Same circuit geometry, signal color and gutters on every portfolio page. */
+.terminal-circuit{--circuit-base:#b61e1e;--circuit-pulse:#ff4848;--circuit-glow:#ff2424;}
+.circuit-hero{opacity:.79}
+.circuit-left,.circuit-right{opacity:.72;width:clamp(14px,3.1vw,60px)}
+.circuit-line{stroke:var(--circuit-base);stroke-width:.9}
+.circuit-signal{stroke:var(--circuit-pulse);filter:drop-shadow(0 0 3px var(--circuit-glow))}
+@media(max-width:580px){.circuit-left,.circuit-right{width:12px}.circuit-hero{mask-image:linear-gradient(90deg,transparent 12%,#000 68%),linear-gradient(0deg,transparent,#000 27%)}}
+
+/* The case file leads with the source-based mutant picker, then the door sequence. */
+.cerebro-showcase .cerebro-gallery{
+ display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:.7rem;margin:1rem 0;container-type:inline-size;
+}
+.cerebro-file{min-width:0;background:#100909;border:1px solid var(--edge-red)}
+.cerebro-file[open]{border-color:#b93232}
+.cerebro-file summary{display:grid;gap:.45rem;padding:.52rem;cursor:pointer;list-style:none;color:#f6eaea}
+.cerebro-file summary::-webkit-details-marker{display:none}
+.cerebro-file summary:hover{background:#210b0b}
+.terminal-site .cerebro-file summary:focus-visible{outline:2px solid var(--terminal-signal);outline-offset:3px}
+.cerebro-art{display:block;aspect-ratio:4/5;background:radial-gradient(#331111,#090909 83%);border:1px solid #562020;overflow:hidden}
+.cerebro-art img{display:block;width:100%;height:100%;object-fit:contain}
+.cerebro-file-id,.cerebro-open{font:650 .69rem/1.3 var(--terminal-mono);letter-spacing:.04em;color:#ffaaaa}
+.cerebro-file-name{font-size:clamp(.96rem,1.5vw,1.2rem);font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+.cerebro-open{display:flex;align-items:center;justify-content:space-between;min-height:29px;border-top:1px solid #591c1c}
+.cerebro-close-label,.cerebro-file[open] .cerebro-open-label{display:none}
+.cerebro-file[open] .cerebro-close-label{display:inline}
+.cerebro-arrow{font-size:1.1rem}
+.cerebro-file[open] .cerebro-arrow{transform:rotate(45deg)}
+.cerebro-file-content{border-top:1px solid var(--edge-red);padding:.6rem}
+.terminal-site .case-block .cerebro-file-content p{font-size:.84rem;font-weight:650;margin:0 0 .55rem}
+.cerebro-file-content dl{margin:0;display:grid;gap:.64rem}
+.cerebro-file-content dt{color:#ffaaaa;font:650 .7rem/1.35 var(--terminal-mono)}
+.cerebro-file-content dd{margin:.16rem 0 0;color:#f3e8e8;font-size:.83rem;line-height:1.5}
+.terminal-site .case-block .cerebro-source{font-size:.83rem;color:var(--portfolio-muted);max-width:unset;margin-bottom:0}
+@media(max-width:690px){.cerebro-showcase .cerebro-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}

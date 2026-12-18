@@ -19,7 +19,7 @@
     return el;
   };
   function circuit(kind) {
-    const frame = svg('svg', {class: 'terminal-circuit ' + kind, viewBox: '0 0 500 600', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'xMidYMid slice'});
+    const frame = svg('svg', {class: 'terminal-circuit ' + kind, viewBox: '0 0 500 600', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: kind === 'circuit-hero' ? 'xMaxYMin slice' : 'none'});
     routes.forEach((d, i) => {
       if (kind !== 'circuit-hero' && i % 2 === 1) return;
       const backbone = svg('path', {d, class: 'circuit-line'});

@@ -330,3 +330,53 @@
  }
  .terminal-site .portfolio-work::before{background-size:120px auto;opacity:.23}
 }
+
+/* The hero console previews real work instead of a decorative diagnostic. */
+.terminal-site .project-console{
+ padding:0;border:1px solid #8b2921;border-radius:4px;
+ background:linear-gradient(145deg,#1a080a,#07080a 72%);
+ box-shadow:0 0 0 3px #eb33200d,0 22px 50px #0008;
+}
+.project-console .console-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+ padding:.75rem .85rem;border-bottom:1px solid var(--console-border);
+ font:650 .69rem/1.3 var(--terminal-mono);color:#ffa39b;letter-spacing:.065em;
+}
+.console-heading h2{margin:0;font:inherit;text-transform:uppercase;color:#f8ebea}
+.console-heading i{display:inline-block;width:.38rem;height:.38rem;margin-right:.36rem;background:#ff493d;box-shadow:0 0 .65rem #ff493d}
+.console-tabs:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--console-border);border-bottom:1px solid var(--console-border)}
+.console-tabs button{
+ appearance:none;border:0;border-bottom:2px solid transparent;background:#11090a;color:#e8dbd8;
+ min-height:44px;padding:.35rem .2rem;cursor:pointer;
+ font:650 clamp(.66rem,1.1vw,.76rem)/1.25 var(--terminal-mono);
+ transition:background-color 180ms,border-color 180ms;
+}
+.console-tabs button:hover{background:#2c0e0c}
+.console-tabs button[aria-selected="true"]{background:#35110e;color:#fff3f0;border-bottom-color:var(--terminal-signal)}
+.terminal-site .console-tabs button:focus-visible{outline-offset:-3px}
+.console-project{padding:.65rem .8rem .8rem}
+.console-screen{position:relative;overflow:hidden;height:clamp(132px,18vw,196px);background:#040406;border:1px solid #642019}
+.console-screen::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;background:repeating-linear-gradient(0deg,#090303 0 1px,transparent 1px 5px)}
+.console-screen img{height:100%;width:100%;object-fit:contain;display:block}
+.console-project-info{padding:.63rem .14rem 0;display:grid;gap:.36rem}
+.console-project-info h3{color:#fbf3f0;font-size:1.08rem;line-height:1.2;margin:0}
+.console-project-info p{color:#dbcac7;font-size:.84rem;line-height:1.45;margin:0;min-height:2.9em}
+.console-project-info a{
+ justify-self:start;display:inline-flex;align-items:center;gap:.5rem;min-height:40px;
+ padding:.3rem .55rem;border:1px solid #862a23;background:#230b0a;color:#ffb2a9;text-decoration:none;
+ font:650 .73rem/1.2 var(--terminal-mono);
+}
+.console-project-info a:hover{text-decoration:underline;text-underline-offset:.2em;background:#41140f}
+@media(prefers-reduced-motion:no-preference){
+ .console-project:not([hidden]) .console-screen::before{
+  content:"";position:absolute;z-index:1;inset:0 0 auto;height:28%;pointer-events:none;
+  background:linear-gradient(transparent,#ff372419 70%,#ff624caa 99%,transparent);
+  animation:console-scan 760ms cubic-bezier(.23,.54,.5,1) 1 both;
+ }
+ .console-project:not([hidden]) .console-screen img{animation:console-reveal 550ms ease-out 1 both}
+ .console-heading i{animation:console-signal 1.25s ease-out 1 both}
+ @keyframes console-scan{from{transform:translateY(-110%);opacity:0} 18%{opacity:1} 82%{opacity:.85} to{transform:translateY(365%);opacity:0}}
+ @keyframes console-reveal{from{opacity:.64}to{opacity:1}}
+ @keyframes console-signal{from{box-shadow:0 0 0 #ff493d}40%{box-shadow:0 0 1rem #ff493d} to{box-shadow:0 0 .38rem #ff493d}}
+}
+@media(prefers-reduced-motion:reduce){.console-tabs button{transition:none}}

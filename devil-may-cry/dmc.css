@@ -46,3 +46,32 @@
 .dossier:nth-of-type(3) .record-art{background:radial-gradient(ellipse at 48% 54%,#402417,#1a100d 68%);color:#ffa178}
 .dossier .guide{max-width:68ch}
 @media(max-width:540px){.records .record{grid-template-columns:minmax(84px,30%) minmax(0,1fr)}.record-copy{padding:.85rem .88rem 1rem}}
+
+/* Standalone DMC field guide: steel, worn ivory, and Dante-red accents. */
+:root{--ink:#14171b;--panel:#1e2329;--paper:#eee5d3;--muted:#c7c4be;--steel:#4c5661;--blue:#aec9e4;--red:#9c302e;--title:Georgia,"Times New Roman",serif}
+body{background:var(--ink);color:var(--paper)}
+a,.top nav a,.game summary,.image-source{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible,.archive-search input:focus-visible{outline-color:#e9b97e}
+.top{padding-block:20px}.top a{text-decoration:none}.top a:hover{text-decoration:underline}.top .back{color:var(--paper)}
+.hero{border-color:var(--steel);background:radial-gradient(ellipse at 76% 28%,#303e4e,transparent 66%),linear-gradient(125deg,#321a20,#14171b 45%);padding-block:clamp(40px,8vw,105px)}
+.hero h1,.timeline h2,.archive h2,.dossier h2,.clips h2,.record h3,.game h3,.clip h3{font-family:var(--title);font-weight:700;letter-spacing:-.035em}
+.hero h1{font-size:clamp(2.9rem,7.6vw,6.4rem)}
+.hero img{border-color:#7b8490;border-radius:1px;box-shadow:8px 8px 0 #151a204f,0 20px 40px #0005}
+.eyebrow,.game-body .eyebrow{color:#edbc94;letter-spacing:.14em}
+.intro,.guide,.game p,.foot,.dossier-empty,.record-copy h3+p,.archive-note,.archive-search [role=status]{color:var(--muted)}
+.cta,button[aria-pressed=true]{background:var(--red);border:1px solid #b75c52;color:#fff;border-radius:2px}
+.cta:hover,button[aria-pressed=true]:hover{background:#812422}
+button,.archive-search input{background:#222a32;color:var(--paper);border-color:#6a7581;border-radius:2px}
+.dossier,.timeline,.clips,.foot{border-color:var(--steel)}
+.clips,.timeline{margin-top:clamp(36px,7vw,78px);border-top:1px solid var(--steel);padding-top:clamp(25px,5vw,50px)}
+.records .record,.clip,.game{background:var(--panel);border-color:var(--steel);border-radius:2px}
+.records .record{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.record-copy{padding:1rem 1.1rem 1.15rem}
+.record-copy .record-tag{color:var(--blue)}
+.record-copy .image-source{display:inline-block;margin-top:.65rem;font-size:.78rem}
+.records .record .record-art{display:block;aspect-ratio:16/10;border:0;border-bottom:1px solid var(--steel);background:#101216}
+.record-art::before{display:none}
+.record-art img{display:block;width:100%;height:100%;object-fit:contain}
+.record-art span{color:var(--paper);background:#14171b;padding:.32rem .42rem;border-left:2px solid #c05a51;letter-spacing:.1em}
+.game img{background:#111318}.game details{border-color:var(--steel)}
+.clip-player iframe{background:#101216}

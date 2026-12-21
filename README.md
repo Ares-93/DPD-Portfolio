@@ -1,36 +1,38 @@
 # Digital Product Design Portfolio
 
-A portfolio by Mohammad Haider showcasing front-end development, interaction design, and game development. The site was designed in Ashlit Builder (formerly Sitewright), exported as static files, and refined directly in this repository.
+**Mohammad Ariz Haider** · UI/UX graduate student, front-end developer, and a product designer who builds what he designs.
 
-**[View the live portfolio](https://ares-93.github.io/DPD-Portfolio/)**
+This portfolio covers research, web development, and games. I wanted it to feel like a black-and-red terminal where the work is easy to find and each case study still feels like its own project.
 
-## Selected projects
+**[Live portfolio](https://ares-93.github.io/DPD-Portfolio/)** · This branch is the six-project visual refresh, separate from the current live site.
 
-| Project | Focus |
+## Project archive
+
+| Project | What it explores | Documentation |
+| --- | --- | --- |
+| [CHAD Foundation](https://chad-foundation.org) | Giving a heart-screening button a destination and making the expert cards readable on phones | [README](https://github.com/Ares-93/CHAD-Foundation-Website#readme) · [Case study](chad-case-study.html) |
+| [The Sound of Silence](https://ares-93.itch.io/the-sound-of-silence) | A point-and-click horror game about grief, told through rooms, objects, and sound | [README](https://github.com/Ares-93/sound-of-silence#readme) · [Case study](sound-of-silence-case-study.html) |
+| [Issue #1](https://arzhdrdev1.wixstudio.com/my-site3) | Helping new comic readers find a specific starting point | [README](docs/issue-one/README.md) · [Case study](https://arzhdrdev1.wixstudio.com/my-site3/blank-2) |
+| [Cerebro](https://github.com/Ares-93/Cerebro) | An X-Men character archive designed as a Unity kiosk | [README](https://github.com/Ares-93/Cerebro#readme) · [Case study](cerebro.html) |
+| [YouTube Mobile Redesign](https://ares-93.github.io/youtube-ux-study/retest.html?preview&rev=maze) | Researching how people find longer videos and return to favorite creators | [README](https://github.com/Ares-93/youtube-ux-study#readme) · [Case study](youtube-case-study.html) |
+| [Hunter’s Bestiary](devil-may-cry/index.html) | A searchable Devil May Cry archive with two ways to browse the series | [README](devil-may-cry/README.md) · [Case study](devil-may-cry-case-study.html) |
+
+## How I built it
+
+1. **Design and export the base.** I laid out the original site in Ashlit Builder, then exported the static HTML, CSS, JavaScript, and assets. I worked directly in the exported files so the portfolio could evolve independently of the builder.
+2. **Add the work and build a clearer route to it.** I chose the projects, supplied the screenshots and original research, and set the visual direction. The card image now opens the project or playable demo; the separate **View Case Study** button explains what I did and why. That distinction came from feedback that the two destinations weren’t clear.
+3. **Refine the interface with AI assistance.** I coded the portfolio and directed the revisions. I used an AI coding assistant to help fix layout and link issues, build out case-study pages, and implement the terminal styling. We iterated on the living-wire effect, removed distracting diamonds, and pared back the wires along the edges so motion didn’t compete with the work.
+4. **Keep changes reviewable.** The refresh lives on `dpd-personality-refresh`. That lets me preview the work and review changes before they go live. The motion respects reduced-motion preferences, and the portfolio remains a static site.
+
+## Preview it locally
+
+Check out this branch and open [index.html](index.html) in a browser. No dependencies or build step are required.
+
+| File | Purpose |
 | --- | --- |
-| [CHAD Foundation](https://chad-foundation.org) | Front-end development for a heart-health nonprofit |
-| [The Sound of Silence](https://ares-93.itch.io/the-sound-of-silence) | Point-and-click psychological horror game built in Unity |
-| [Issue #1](https://arzhdrdev1.wixstudio.com/my-site3) | Comic-discovery experience designed to give new readers a clear starting point |
+| [index.html](index.html) and [about.html](about.html) | Project archive and About |
+| [css/terminal.css](css/terminal.css) and [js/terminal-motion.js](js/terminal-motion.js) | Shared terminal appearance and wire effects |
+| [assets/](assets/) | Project artwork, screenshots, and résumé PDF |
+| [sitewright-project.json](sitewright-project.json) | Original Ashlit Builder snapshot |
 
-## How I built the site
-
-1. **Design the layout in Ashlit Builder.** I put the project cards directly below the introduction so visitors could get to the work quickly. I used a dark theme with red accents and kept the skills and contact sections on the same page.
-2. **Export the static site.** I exported and unzipped the project, then added the HTML, CSS, JavaScript, and assets to the repository. Keeping the exported folder structure intact preserves the paths to styles, scripts, and images.
-3. **Refine the exported files.** I updated the project cards with screenshots of the work, added a resume download beside View Projects, and added a looping skills carousel with a reduced-motion fallback.
-4. **Publish with GitHub Pages.** Keep `index.html` at the repository root. To recreate the setup, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, and save. Once deployment finishes, check the live page on desktop and mobile and test the project links and resume download.
-
-## Working with the files
-
-| Path | Purpose |
-| --- | --- |
-| [`index.html`](index.html) | Homepage, project cards, contact links, and resume button |
-| [`css/style.css`](css/style.css) and [`js/site.js`](js/site.js) | Site styles and interactions from the Ashlit export, with subsequent edits |
-| [`dpd-skills-carousel/`](dpd-skills-carousel/) | Carousel styles, script, and skill icons |
-| [`assets/`](assets/) | Project screenshots and resume PDF |
-| [`sitewright-project.json`](sitewright-project.json) | Original Ashlit Builder project snapshot |
-
-To preview the current site locally, open `index.html` in a browser. No project dependencies or build command are required.
-
-For changes to the live site, edit the files in this repository. The [Ashlit editor](https://ashlitlabs.com/builder/) can reopen the original project from the export or JSON, but re-exporting it won’t include later GitHub edits. Compare any new export against the repository before replacing files.
-
-References: [Ashlit Builder export guide](https://ashlitlabs.com/website-builder/) · [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GitHub Pages serves the live version from `main`. Re-exporting from Ashlit doesn’t bring along later edits in GitHub, so compare a fresh export before replacing files.

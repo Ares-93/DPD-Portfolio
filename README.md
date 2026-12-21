@@ -4,7 +4,7 @@
 
 This portfolio covers research, web development, and games. I wanted it to feel like a black-and-red terminal where the work is easy to find and each case study still feels like its own project.
 
-**[Live portfolio](https://ares-93.github.io/DPD-Portfolio/)** · This branch is the six-project visual refresh, separate from the current live site.
+**[Live portfolio](https://ares-93.github.io/DPD-Portfolio/)**
 
 ## Project archive
 
@@ -22,11 +22,11 @@ This portfolio covers research, web development, and games. I wanted it to feel 
 1. **Design and export the base.** I laid out the original site in Ashlit Builder, then exported the static HTML, CSS, JavaScript, and assets. I worked directly in the exported files so the portfolio could evolve independently of the builder.
 2. **Add the work and build a clearer route to it.** I chose the projects, supplied the screenshots and original research, and set the visual direction. The card image now opens the project or playable demo; the separate **View Case Study** button explains what I did and why. That distinction came from feedback that the two destinations weren’t clear.
 3. **Refine the interface with AI assistance.** I coded the portfolio and directed the revisions. I used an AI coding assistant to help fix layout and link issues, build out case-study pages, and implement the terminal styling. We iterated on the living-wire effect, removed distracting diamonds, and pared back the wires along the edges so motion didn’t compete with the work.
-4. **Keep changes reviewable.** The refresh lives on `dpd-personality-refresh`. That lets me preview the work and review changes before they go live. The motion respects reduced-motion preferences, and the portfolio remains a static site.
+4. **Keep changes reviewable.** I developed the refresh on `dpd-personality-refresh` so I could preview and review changes before publishing. The motion respects reduced-motion preferences, and the portfolio remains a static site.
 
 ## Preview it locally
 
-Check out this branch and open [index.html](index.html) in a browser. No dependencies or build step are required.
+Clone the repository and open [index.html](index.html) in a browser. No dependencies or build step are required.
 
 | File | Purpose |
 | --- | --- |

@@ -543,3 +543,51 @@
 .cerebro-file-content dd{margin:.16rem 0 0;color:#f3e8e8;font-size:.83rem;line-height:1.5}
 .terminal-site .case-block .cerebro-source{font-size:.83rem;color:var(--portfolio-muted);max-width:unset;margin-bottom:0}
 @media(max-width:690px){.cerebro-showcase .cerebro-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Shared content rail: the chrome and page panels start on the same grid. */
+.terminal-site {
+ --portfolio-frame:1180px;
+ --portfolio-gutter:clamp(20px,3vw,30px);
+}
+.terminal-site .sw-header-inner,
+.terminal-site .portfolio-hero > .sw-container,
+.terminal-site .portfolio-work > .sw-container,
+.terminal-site .about-hero > .sw-container,
+.terminal-site.case-page .case-main > .sw-container,
+.terminal-site .sw-footer > .sw-container,
+.terminal-site .case-footer > .sw-container {
+ max-width:calc(var(--portfolio-frame) + 2 * var(--portfolio-gutter));
+ padding-inline:var(--portfolio-gutter);
+}
+.terminal-site .net-inner,.terminal-site .about-work {
+ width:min(var(--portfolio-frame),calc(100% - 2 * var(--portfolio-gutter)));
+ max-width:none;
+}
+.terminal-site .portfolio-work > .sw-container,
+.terminal-site.case-page .case-main > .sw-container {
+ border-inline:0;
+ box-shadow:inset 1px 0 var(--net-ledge),inset -1px 0 var(--net-ledge);
+}
+.terminal-site .portfolio-project-grid {
+ --project-columns:3;
+ display:grid;
+ grid-template-columns:repeat(var(--project-columns),minmax(0,1fr));
+ gap:clamp(16px,2.5vw,28px);
+}
+.terminal-site .portfolio-project-grid > .sw-col { grid-column:auto; }
+.terminal-site .portfolio-project-grid > .sw-col > .sw-el { flex:1; }
+.terminal-site .sw-footer-top {
+ grid-template-columns:minmax(0,1.6fr) minmax(0,.65fr) minmax(0,1fr);
+ gap:clamp(20px,4vw,48px);
+}
+.terminal-site .sw-footer-col a { overflow-wrap:anywhere; }
+@media(max-width:991px) {
+ .terminal-site .portfolio-project-grid { --project-columns:2; }
+}
+@media(max-width:767px) {
+ .terminal-site .sw-footer-top { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+ .terminal-site.case-page .case-main > .sw-container { box-shadow:none; }
+ .terminal-site .portfolio-project-grid { --project-columns:1; }
+}

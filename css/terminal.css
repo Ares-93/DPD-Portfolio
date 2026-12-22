@@ -405,17 +405,18 @@
 .circuit-right{right:0}
 .circuit-line,.circuit-signal{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .circuit-line{stroke:#ad1616;stroke-width:.92;opacity:.54}
-.circuit-signal{stroke:#ff4a4a;stroke-width:1.85;stroke-dasharray:1.6 98.4;stroke-dashoffset:0;filter:drop-shadow(0 0 3px #ff2626);animation:circuit-carry var(--signal-time) linear var(--signal-offset) infinite}
-@keyframes circuit-carry{to{stroke-dashoffset:-100}}
-.circuit-paused .circuit-signal{animation-play-state:paused}
-.terminal-site .circuit-toggle,.terminal-dmc .circuit-toggle{
- appearance:none;background:#190909;color:#ffd1d1;border:1px solid var(--edge-red);border-radius:2px;
- font:650 .66rem/1.3 var(--terminal-mono);letter-spacing:.015em;text-transform:none;cursor:pointer;padding:.35rem .52rem;
+.circuit-signal{stroke:#ff4a4a;stroke-width:1.85;stroke-dasharray:1.6 98.4;opacity:0;filter:drop-shadow(0 0 3px #ff2626)}
+@media(prefers-reduced-motion:no-preference){
+ .circuit-signal{animation:circuit-carry 1.7s linear var(--signal-delay,0ms) 1 both}
+}
+@keyframes circuit-carry{
+ 0%{stroke-dashoffset:0;opacity:0}
+ 12%,83%{opacity:1}
+ 100%{stroke-dashoffset:-100;opacity:0}
 }
 @media(max-width:580px){
  .circuit-hero{width:84%;opacity:.57}
  .circuit-left,.circuit-right{width:10px;opacity:.52}
- .circuit-toggle:not([hidden]){margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){
  .circuit-signal{display:none;animation:none}

@@ -1,10 +1,7 @@
 (() => {
   const body = document.body;
-  const strip = document.querySelector('.net-strip .net-inner');
-  const hero = document.querySelector('.portfolio-hero,.about-hero,.case-intro,.terminal-dmc .hero');
-  if (!strip || !hero) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'dpd-wireframe-motion';
+  const hero = document.querySelector('.portfolio-hero,.about-hero,.case-intro');
+  if (!body.classList.contains('terminal-site') || !hero) return;
   const routes = [
     'M12 -20V79l20 20v76l35 35v118l24 24v100','M46 -20V70l18 18v67l34 34v102l35 35v223',
     'M81 -20v56l16 16v87l44 44v83l55 55v180','M119 -20v86l-7 7v57l59 59v70l48 48v275',
@@ -31,8 +28,7 @@
       if (!d) return;
       const backbone = svg('path', {d, class: 'circuit-line'});
       const signal = svg('path', {d, class: 'circuit-signal', pathLength: '100'});
-      signal.style.setProperty('--signal-time', (5.2 + (i % 5) * 1.13) + 's');
-      signal.style.setProperty('--signal-offset', (-i * .83 - (kind === 'circuit-left' ? 1.4 : .4)) + 's');
+      signal.style.setProperty('--signal-delay', `${(i % 6) * 65}ms`);
       frame.append(backbone, signal);
       if (kind === 'circuit-hero') {
         const end = backbone.getPointAtLength(backbone.getTotalLength());
@@ -43,24 +39,4 @@
   }
   hero.prepend(circuit('circuit-hero'));
   body.append(circuit('circuit-left'), circuit('circuit-right'));
-  let paused = false;
-  try { paused = localStorage.getItem(key) === 'paused'; } catch {}
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'circuit-toggle';
-  strip.parentElement.removeAttribute('aria-hidden');
-  for (const child of strip.children) child.setAttribute('aria-hidden', 'true');
-  strip.append(btn);
-  function sync() {
-    body.classList.toggle('circuit-paused', paused || motion.matches);
-    btn.hidden = motion.matches;
-    btn.textContent = paused ? 'Resume Wireframes' : 'Pause Wireframes';
-  }
-  btn.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem(key, paused ? 'paused' : 'playing'); } catch {}
-    sync();
-  });
-  motion.addEventListener('change', sync);
-  sync();
 })();

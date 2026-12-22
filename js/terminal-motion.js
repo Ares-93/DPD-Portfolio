@@ -13,6 +13,12 @@
     'M308 -20v94l28 28v87l25 25v56l49 49v251','M345 -20v87l21 21v65l33 33v88l47 47v167',
     'M387 -20v64l18 18v65l31 31v111l41 41v262','M430 -20v79l23 23v104l41 41v124'
   ];
+  // Keep the original hero artwork. Side rails share an endpoint so both
+  // traces reach the same part of the viewport fade.
+  const sideRoutes = new Map([
+    [0, 'M12 -20V79l20 20v76l35 35v118l24 24V590'],
+    [8, 'M308 -20v94l28 28v87l25 25v56l49 49V590']
+  ]);
   const svg = (name, attrs) => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', name);
     for (const [attr, value] of Object.entries(attrs)) el.setAttribute(attr, value);
@@ -20,8 +26,9 @@
   };
   function circuit(kind) {
     const frame = svg('svg', {class: 'terminal-circuit ' + kind, viewBox: '0 0 500 600', 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: kind === 'circuit-hero' ? 'xMaxYMin slice' : 'none'});
-    routes.forEach((d, i) => {
-      if (kind !== 'circuit-hero' && i !== 0 && i !== 8) return;
+    routes.forEach((heroRoute, i) => {
+      const d = kind === 'circuit-hero' ? heroRoute : sideRoutes.get(i);
+      if (!d) return;
       const backbone = svg('path', {d, class: 'circuit-line'});
       const signal = svg('path', {d, class: 'circuit-signal', pathLength: '100'});
       signal.style.setProperty('--signal-time', (5.2 + (i % 5) * 1.13) + 's');

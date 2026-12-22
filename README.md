@@ -12,7 +12,7 @@ This portfolio covers research, web development, and games. I wanted it to feel 
 | --- | --- | --- |
 | [CHAD Foundation](https://chad-foundation.org) | Giving a heart-screening button a destination and making the expert cards readable on phones | [README](https://github.com/Ares-93/CHAD-Foundation-Website#readme) · [Case study](chad-case-study.html) |
 | [The Sound of Silence](https://ares-93.itch.io/the-sound-of-silence) | A point-and-click horror game about grief, told through rooms, objects, and sound | [README](https://github.com/Ares-93/sound-of-silence#readme) · [Case study](sound-of-silence-case-study.html) |
-| [Issue #1](https://arzhdrdev1.wixstudio.com/my-site3) | Helping new comic readers find a specific starting point | [README](docs/issue-one/README.md) · [Case study](https://arzhdrdev1.wixstudio.com/my-site3/blank-2) |
+| [Issue #1](https://arzhdrdev1.wixstudio.com/issue1) | Helping new comic readers find a specific starting point | [README](docs/issue-one/README.md) · [Case study](https://arzhdrdev1.wixstudio.com/issue1/blank-2) |
 | [Cerebro](https://github.com/Ares-93/Cerebro) | An X-Men character archive designed as a Unity kiosk | [README](https://github.com/Ares-93/Cerebro#readme) · [Case study](cerebro.html) |
 | [YouTube Mobile Redesign](https://ares-93.github.io/youtube-ux-study/retest.html?preview&rev=maze) | Researching how people find longer videos and return to favorite creators | [README](https://github.com/Ares-93/youtube-ux-study#readme) · [Case study](youtube-case-study.html) |
 | [Hunter’s Bestiary](devil-may-cry/index.html) | A searchable Devil May Cry archive with two ways to browse the series | [README](devil-may-cry/README.md) · [Case study](devil-may-cry-case-study.html) |

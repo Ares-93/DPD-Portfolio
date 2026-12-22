@@ -6,7 +6,7 @@
 
 Issue #1 helps new comic readers go from a character they recognize in a movie, show, or video game to a specific comic they can start with, without spoiling what’s ahead.
 
-**[Explore the site](https://arzhdrdev1.wixstudio.com/my-site3) · [View the case study](https://arzhdrdev1.wixstudio.com/my-site3/blank-2)**
+**[Explore the site](https://arzhdrdev1.wixstudio.com/issue1) · [View the case study](https://arzhdrdev1.wixstudio.com/issue1/blank-2)**
 
 ## The design
 
